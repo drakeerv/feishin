@@ -13,6 +13,7 @@ import {
 import {
     isLegacyAuth,
     isServerLock,
+    isSsoEnabled,
 } from '/@/renderer/features/action-required/utils/window-properties';
 import JellyfinIcon from '/@/renderer/features/servers/assets/jellyfin.png';
 import NavidromeIcon from '/@/renderer/features/servers/assets/navidrome.png';
@@ -296,6 +297,27 @@ const LoginRoute = () => {
     const isSubmitDisabled = !showQuickConnect && (!form.values.username || !form.values.password);
     const serverIcon = SERVER_ICONS[serverType as ServerType];
     const serverDisplayName = SERVER_NAMES[serverType as ServerType];
+
+    if (isSsoEnabled()) {
+        return (
+            <AnimatedPage>
+                <PageHeader />
+                <Center style={{ height: '100%', width: '100vw' }}>
+                    <Paper p="xl" style={{ maxWidth: '400px', width: '100%' }}>
+                        <Stack align="center" gap="md">
+                            <img alt={serverDisplayName} height="80" src={serverIcon} width="80" />
+                            <Text fw={600} size="xl">
+                                {serverName}
+                            </Text>
+                            <Text c="dimmed" size="sm" ta="center">
+                                {t('form.addServer.ssoRequired')}
+                            </Text>
+                        </Stack>
+                    </Paper>
+                </Center>
+            </AnimatedPage>
+        );
+    }
 
     return (
         <AnimatedPage>

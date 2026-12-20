@@ -15,6 +15,7 @@ import { useCheckForUpdates } from '/@/renderer/hooks/use-check-for-updates';
 import { useFullscreenAutoOpen } from '/@/renderer/hooks/use-fullscreen-auto-open';
 import { useFullscreenToggle } from '/@/renderer/hooks/use-fullscreen-toggle';
 import { useNativeMenuSync } from '/@/renderer/hooks/use-native-menu-sync';
+import { useProxySso } from '/@/renderer/hooks/use-proxy-sso';
 import { useSyncSettingsToMain } from '/@/renderer/hooks/use-sync-settings-to-main';
 import { AppRouter } from '/@/renderer/router/app-router';
 import {
@@ -26,6 +27,8 @@ import {
 import { initCustomThemes } from '/@/renderer/store/custom-themes.store';
 import { useAppTheme } from '/@/renderer/themes/use-app-theme';
 import { sanitizeCss } from '/@/renderer/utils/sanitize';
+import { Center } from '/@/shared/components/center/center';
+import { Spinner } from '/@/shared/components/spinner/spinner';
 import { WebAudio } from '/@/shared/types/types';
 import '/@/shared/styles/global.css';
 import { PlayerProvider } from '/@/renderer/features/player/context/player-context';
@@ -73,6 +76,7 @@ const ThemedApp = () => {
 };
 
 const AppShell = memo(function AppShell() {
+    const ssoReady = useProxySso();
     const [webAudio, setWebAudio] = useState<WebAudio>();
 
     const webAudioProvider = useMemo(() => {
@@ -87,6 +91,14 @@ const AppShell = memo(function AppShell() {
         }),
         [],
     );
+
+    if (!ssoReady) {
+        return (
+            <Center h="100vh" w="100%">
+                <Spinner container />
+            </Center>
+        );
+    }
 
     return (
         <>

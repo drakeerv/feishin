@@ -370,6 +370,7 @@
             "input_savePassword": "Save Password",
             "input_url": "URL",
             "input_username": "Username",
+            "ssoRequired": "Sign in through your SSO provider to access this server.",
             "success": "Server added successfully",
             "title": "Add Server"
         },

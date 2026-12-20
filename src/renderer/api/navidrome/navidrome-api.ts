@@ -8,6 +8,7 @@ import qs from 'qs';
 import i18n from '/@/i18n/i18n';
 import { validateResponse } from '/@/renderer/api/response-validation';
 import { authenticationFailure } from '/@/renderer/api/utils';
+import { isSsoEnabled } from '/@/renderer/features/action-required/utils/window-properties';
 import { useAuthStore } from '/@/renderer/store';
 import { logger } from '/@/renderer/utils/logger';
 import { getServerUrl } from '/@/renderer/utils/normalize-server-url';
@@ -490,7 +491,8 @@ export const ndApiClient = (args: {
             if (server) {
                 const serverUrl = getServerUrl(server, forceRemoteUrl);
                 baseUrl = serverUrl ? `${serverUrl}/api` : undefined;
-                token = server?.ndCredential;
+                // Proxy SSO authenticates through the trusted Remote-User header injected by the proxy.
+                token = isSsoEnabled() ? undefined : server?.ndCredential;
             } else {
                 baseUrl = url;
             }

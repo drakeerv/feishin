@@ -99,6 +99,8 @@ declare global {
         SERVER_NAME?: string;
         SERVER_TYPE?: string;
         SERVER_URL?: string;
+        SSO_ENABLED?: boolean | string;
+        SSO_LOGOUT_URL?: string;
         umami?: {
             identify(unique_id: string): void;
             identify(unique_id: string, data: object): void;

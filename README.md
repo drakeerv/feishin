@@ -142,6 +142,7 @@ services:
 6. _Optional_ - To disable Umami analytics tracking in the Docker/web version, set the environment variable `ANALYTICS_DISABLED=true`. When enabled, the analytics script will not be loaded and all tracking will be disabled.
 
 7. _Optional_ - App settings (theme, language, sidebar options, etc.) can be overridden with environment variables on first run. The variables use the `FS_` prefix (e.g. `FS_GENERAL_THEME=defaultDark`, `FS_GENERAL_LANGUAGE=de`). See [the settings environment variable documentation](docs/ENV_SETTINGS.md) for the full list.
+8. _Optional_ - For web deployments behind a trusted reverse proxy that handles SSO, set `SSO_ENABLED=true` with a Navidrome server. See [Reverse-proxy SSO](docs/PROXY_SSO.md) for the required proxy configuration and Caddy example.
 
 ## FAQ
 

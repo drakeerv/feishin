@@ -5,7 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import { controller } from '/@/renderer/api/controller';
-import { isServerLock } from '/@/renderer/features/action-required/utils/window-properties';
+import {
+    isServerLock,
+    isSsoEnabled,
+} from '/@/renderer/features/action-required/utils/window-properties';
 import JellyfinLogo from '/@/renderer/features/servers/assets/jellyfin.png';
 import NavidromeLogo from '/@/renderer/features/servers/assets/navidrome.png';
 import OpenSubsonicLogo from '/@/renderer/features/servers/assets/opensubsonic.png';
@@ -139,6 +142,10 @@ export const ServerSelectorItems = () => {
         setTimeout(() => {
             queryClient.clear();
         }, 0);
+
+        if (isSsoEnabled() && window.SSO_LOGOUT_URL) {
+            window.location.assign(window.SSO_LOGOUT_URL);
+        }
     };
 
     const handleRescanLibrary = async () => {
